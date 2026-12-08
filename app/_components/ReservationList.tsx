@@ -3,7 +3,7 @@
 import { useOptimistic } from "react";
 import ReservationCard from "./ReservationCard";
 import type { Booking } from "@/app/_lib/data-service";
-import { deletReservation } from "../_lib/actions";
+import { deletBooking } from "../_lib/actions";
 
 export default function ReservationList({ bookings }: { bookings: Booking[] }) {
   const [optimisticBookings, optimisticDelete] = useOptimistic(
@@ -14,7 +14,7 @@ export default function ReservationList({ bookings }: { bookings: Booking[] }) {
 
   async function handleDelete(bookingId: string | number) {
     optimisticDelete(bookingId);
-    await deletReservation(bookingId);
+    await deletBooking(bookingId);
   }
 
   return (

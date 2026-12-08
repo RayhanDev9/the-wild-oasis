@@ -34,7 +34,7 @@ export async function updateGuest(formData: FormData) {
   revalidatePath("/account/profile");
 }
 
-export async function deletReservation(bookingId: string | number) {
+export async function deletBooking(bookingId: string | number) {
   const session = await auth();
 
   if (!session?.user?.guestId) throw new Error("You must be logged in");
@@ -98,6 +98,44 @@ export async function updateBooking(formData: FormData) {
 
   // 7 Redirecting
   redirect("/account/reservations");
+}
+
+interface BookingData {
+  startDate: Date | undefined;
+  endDate: Date | undefined;
+  numNights: number;
+  cabinPrice: number;
+  cabinId: number;
+}
+
+export async function createBooking(
+  bookingData: BookingData,
+  formData: FormData,
+) {
+  const session = await auth();
+  if (!session?.user?.guestId) throw new Error("You must be logged in");
+
+  const newBooking = {
+    ...bookingData,
+    guestId: session.user.guestId,
+    numGuests: Number(formData.get("numGuests")),
+    observations: String(formData.get("observations") ?? "").slice(0, 1000),
+    extrasPrice: 0,
+    totalPrice: bookingData.cabinPrice,
+    isPaid: false,
+    hasBreakfast: false,
+    status: "unconfirmed",
+  };
+
+  const { error } = await supabase.from("bookings").insert([newBooking]);
+
+  if (error) {
+    console.error(error);
+    throw new Error("Booking could not be created");
+  }
+  console.info(newBooking);
+  revalidatePath(`/cabins/${bookingData.cabinId}`);
+  redirect("/cabins/thankyou");
 }
 
 export async function signInAction() {
