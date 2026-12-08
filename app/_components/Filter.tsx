@@ -5,9 +5,9 @@ import React from "react";
 
 const FILTER_OPTIONS = [
   { filter: "all", label: "All Cabins" },
-  { filter: "small", label: "1\u20133 guest" },
-  { filter: "medium", label: "3\u20135 guest" },
-  { filter: "large", label: "5\u201312 guest" },
+  { filter: "small", label: "1\u20132 guests" },
+  { filter: "medium", label: "3\u20135 guests" },
+  { filter: "large", label: "6\u20138 guests" },
 ] as const;
 
 export default function Filter() {

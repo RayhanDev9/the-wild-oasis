@@ -21,7 +21,7 @@ export default async function CabinList({ filter }: { filter: string }) {
       (cabin) => cabin.maxCapacity >= 3 && cabin.maxCapacity <= 5,
     );
   if (filter === "large")
-    displayCabins = cabins.filter((cabin) => cabin.maxCapacity >= 5);
+    displayCabins = cabins.filter((cabin) => cabin.maxCapacity >= 6);
 
   
   return (
