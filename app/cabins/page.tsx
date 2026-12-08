@@ -22,7 +22,8 @@ export default async function Page({
 
   const params = await searchParams;
 
-  const filter = params?.capacity ?? "all";
+  const filter =
+    typeof params?.capacity === "string" ? params.capacity : "all";
 
   return (
     <div>

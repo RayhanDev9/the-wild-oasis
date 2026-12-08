@@ -50,12 +50,14 @@ export default function UpdateProfileFrom({
         <div className="flex items-center justify-between">
           <label htmlFor="nationality">Where are you from?</label>
           <div className="relative h-5 w-7">
-            <Image
-              src={countryFlag}
-              fill
-              alt="Country flag"
-              className="rounded-sm object-cover"
-            />
+            {countryFlag && (
+              <Image
+                src={countryFlag}
+                fill
+                alt="Country flag"
+                className="rounded-sm object-cover"
+              />
+            )}
           </div>
         </div>
 
